@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anas Rent a Car</title>
+<style>
+/* Reset and base */
+* {margin:0; padding:0; box-sizing:border-box; font-family: Arial, sans-serif;}
+body {line-height:1.6; background:#222; color:#fff; transition:0.5s;}
+
+/* Header */
+header {
+    background:#5c0000; /* dark red */
+    color:#fff;
+    padding:20px 0;
+    text-align:center;
+    position:relative;
+    transition:0.5s;
+}
+header h1 {font-size:2.5rem;}
+nav {margin-top:10px;}
+nav a {
+    color:#fff;
+    margin:0 15px;
+    text-decoration:none;
+    font-weight:bold;
+    transition:0.5s;
+}
+nav a:hover {text-decoration: underline;}
+
+/* Theme toggle button */
+#theme-toggle {
+    position:absolute;
+    top:20px;
+    right:20px;
+    padding:8px 12px;
+    background:#000;
+    color:#ff4d4d;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    font-weight:bold;
+    transition:0.3s;
+}
+#theme-toggle:hover {background:#ff4d4d; color:#fff;}
+
+/* Hero section */
+.hero {
+    background: url('https://images.unsplash.com/photo-1612018821404-2077c2c3c57d?auto=format&fit=crop&w=1470&q=80') no-repeat center center/cover;
+    height:80vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:#fff;
+    text-align:center;
+    flex-direction: column;
+    position: relative;
+}
+.hero::after {
+    content:'';
+    position:absolute;
+    top:0; left:0; width:100%; height:100%;
+    background: rgba(0,0,0,0.6); /* dark overlay */
+    z-index:0;
+}
+.hero h2, .hero p, .hero button {position:relative; z-index:1;}
+.hero h2 {font-size:3rem; margin-bottom:20px; text-shadow:2px 2px 5px rgba(0,0,0,0.7);}
+.hero p {font-size:1.2rem; margin-bottom:30px;}
+.hero button {
+    padding:15px 30px;
+    border:none;
+    background:#ff4d4d;
+    color:#fff;
+    font-size:1rem;
+    cursor:pointer;
+    border-radius:5px;
+    transition:0.3s;
+}
+.hero button:hover {background:#ffffff;}
+
+/* About Section */
+.about {
+    padding:50px 20px;
+    text-align:center;
+    background:#333;
+}
+.about h2 {margin-bottom:20px; color:#ff4d4d;}
+.about p {max-width:700px; margin:0 auto; font-size:1.1rem;}
+
+/* Cars Section */
+.cars {
+    padding:50px 20px;
+    background:#222;
+    text-align:center;
+}
+.cars h2 {margin-bottom:40px; color:#ff4d4d;}
+.car-container {
+    display:grid;
+    grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+.car {
+    background:#333;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 4px 6px rgba(255,0,0,0.3);
+    transition:0.5s;
+}
+.car img {
+    width:100%;
+    border-radius:10px;
+    margin-bottom:15px;
+}
+.car h3 {margin-bottom:10px;}
+.car p {font-size:0.9rem; margin-bottom:15px;}
+.car button {
+    padding:10px 20px;
+    border:none;
+    background:#ff4d4d;
+    color:#fff;
+    cursor:pointer;
+    border-radius:5px;
+    transition:0.3s;
+}
+.car button:hover {background:#e60000;}
+
+/* Booking Section */
+.booking {
+    padding:50px 20px;
+    background:#333;
+    text-align:center;
+}
+.booking h2 {margin-bottom:20px; color:#ff4d4d;}
+.booking form {
+    max-width:500px;
+    margin:0 auto;
+    display:flex;
+    flex-direction: column;
+    gap:15px;
+}
+.booking input, .booking select {
+    padding:12px;
+    border:1px solid #555;
+    border-radius:5px;
+    font-size:1rem;
+    background:#222;
+    color:#fff;
+}
+.booking button {
+    padding:15px;
+    border:none;
+    background:#ff4d4d;
+    color:#fff;
+    font-size:1rem;
+    cursor:pointer;
+    border-radius:5px;
+    transition:0.3s;
+}
+.booking button:hover {background:#e60000;}
+
+/* Footer */
+footer {
+    text-align:center;
+    padding:20px;
+    background:#5c0000;
+    color:#fff;
+}
+
+/* Responsive */
+@media(max-width:600px){
+    .hero h2 {font-size:2rem;}
+    .hero p {font-size:1rem;}
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Anas Rent a Car</h1>
+    
+    <nav>
+        <a href="#about">About</a>
+        <a href="#cars">Cars</a>
+        <a href="#booking">Book Now</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h2>Drive Your Dream Car Today!</h2>
+    <p>Affordable prices, best cars, and seamless booking experience.</p>
+    <button onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Book Now</button>
+</section>
+
+<section class="about" id="about">
+    <h2>About Us</h2>
+    <p>Welcome to Anas Rent a Car! We provide top-notch rental services with a wide range of cars, ensuring your journey is comfortable, safe, and memorable.</p>
+</section>
+
+<section class="cars" id="cars">
+    <h2>Our Cars</h2>
+    <div class="car-container">
+        <div class="car">
+            <img src="Toyota Corolla.jpg" alt="Toyota Corolla">
+            <h3>Toyota Corolla</h3>
+            <p>Comfortable sedan for city drives. Price: $50/day</p>
+            <button onclick="selectCar('Toyota Corolla')">Book Now</button>
+        </div>
+        <div class="car">
+            <img src="Honda Civic.jpg" alt="Honda Civic">
+            <h3>Honda Civic</h3>
+            <p>Stylish and fuel-efficient. Price: $55/day</p>
+            <button onclick="selectCar('Honda Civic')">Book Now</button>
+        </div>
+        <div class="car">
+            <img src="BMW x5.jpg" alt="BMW X5">
+            <h3>BMW X5</h3>
+            <p>Luxury SUV for a premium experience. Price: $120/day</p>
+            <button onclick="selectCar('BMW X5')">Book Now</button>
+        </div>
+        <div class="car">
+            <img src="Ford Mustang.jpg" alt="Ford Mustang">
+            <h3>Ford Mustang</h3>
+            <p>Sporty coupe for adrenaline lovers. Price: $150/day</p>
+            <button onclick="selectCar('Ford Mustang')">Book Now</button>
+        </div>
+        <div class="car">
+            <img src="Mercedes-Benz-C-Class.jpg" alt="Mercedes-Benz C-Class">
+            <h3>Mercedes-Benz C-Class</h3>
+            <p>Luxury sedan for comfort and style. Price: $130/day</p>
+            <button onclick="selectCar('Mercedes-Benz C-Class')">Book Now</button>
+        </div>
+        <div class="car">
+            <img src="Audi A4.jpg" alt="Audi A4">
+            <h3>Audi A4</h3>
+            <p>Elegant sedan with top features. Price: $125/day</p>
+            <button onclick="selectCar('Audi A4')">Book Now</button>
+        </div>
+        <div class="car">
+            <img src="Jeep Wrangler.jpg" alt="Jeep Wrangler">
+            <h3>Jeep Wrangler</h3>
+            <p>Perfect SUV for adventurous trips. Price: $140/day</p>
+            <button onclick="selectCar('Jeep Wrangler')">Book Now</button>
+        </div>
+        <div class="car">
+            <img src="Lamborghini Aventtador.jpg" alt="Lamborghini Aventador">
+            <h3>Lamborghini Aventador</h3>
+            <p>Luxury sports car for ultimate thrill. Price: $350/day</p>
+            <button onclick="selectCar('Lamborghini Aventador')">Book Now</button>
+        </div>
+    </div>
+</section>
+
+<section class="booking" id="booking">
+    <h2>Book Your Car</h2>
+    <form onsubmit="return bookCar(event)">
+        <input type="text" placeholder="Full Name" id="name" required>
+        <input type="email" placeholder="Email Address" id="email" required>
+        <input type="tel" placeholder="Phone Number" id="phone" required>
+        <select id="car" required>
+            <option value="">Select a Car</option>
+            <option value="Toyota Corolla">Toyota Corolla</option>
+            <option value="Honda Civic">Honda Civic</option>
+            <option value="BMW X5">BMW X5</option>
+            <option value="Ford Mustang">Ford Mustang</option>
+            <option value="Mercedes-Benz C-Class">Mercedes-Benz C-Class</option>
+            <option value="Audi A4">Audi A4</option>
+            <option value="Jeep Wrangler">Jeep Wrangler</option>
+            <option value="Lamborghini Aventador">Lamborghini Aventador</option>
+        </select>
+        <input type="date" id="date" required>
+        <button type="submit">Confirm Booking</button>
+    </form>
+</section>
+
+<footer>
+    <p>&copy; 2025 Anas Rent a Car. All rights reserved.</p>
+</footer>
+
+<script>
+function bookCar(e){
+    e.preventDefault();
+    const name = document.getElementById('name').value;
+    const car = document.getElementById('car').value;
+    const date = document.getElementById('date').value;
+    alert(`Thank you ${name}! Your ${car} has been booked for ${date}.`);
+    e.target.reset();
+}
+
+function selectCar(carName){
+    document.getElementById('car').value = carName;
+    document.getElementById('booking').scrollIntoView({behavior:'smooth'});
+}
+
+const themeBtn = document.getElementById('theme-toggle');
+themeBtn.addEventListener('click', () => {
+    document.body.classList.toggle('dark');
+    themeBtn.textContent = document.body.classList.contains('dark') ? '☀️ Light' : '🌙 Dark';
+});
+</script>
+
+</body>
+</html>
